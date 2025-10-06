@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h4>{{ isEditMode ? 'Modifier' : 'Ajouter' }} un Magasin</h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="magasinForm" (ngSubmit)="onSubmit()">
+        
+        <div class="mb-3">
+          <label class="form-label">Nom *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            formControlName="nom"
+            placeholder="Nom du magasin">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Adresse *</label>
+          <textarea 
+            class="form-control" 
+            formControlName="adresse"
+            rows="3"
+            placeholder="Adresse complète"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date d'ouverture *</label>
+          <input 
+            type="date" 
+            class="form-control" 
+            formControlName="dateOuverture">
+        </div>
+
+        <div class="d-flex gap-2">
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            [disabled]="magasinForm.invalid">
+            {{ isEditMode ? 'Modifier' : 'Créer' }}
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            (click)="annuler()">
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
